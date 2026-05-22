@@ -1,0 +1,906 @@
+/* Tailwind layers:
+   - base: resets and foundational styles
+   - components: reusable component classes
+   - utilities: small one-purpose helper classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* :root holds the default (light mode) design tokens.
+     These CSS variables are reused across the app for consistency. */
+  :root {
+    /* Core surface/text colors used by the design system */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    /* Shared corner radius token for cards, buttons, inputs, etc. */
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Candlelit palette (warm room, paper ink, flame accents) */
+    --candle-void: #0f0c0a;
+    --candle-hearth: #1a1614;
+    --candle-ink: #e8e2d9;
+    --candle-ink-soft: rgba(232, 226, 217, 0.72);
+    --candle-ink-faint: rgba(232, 226, 217, 0.42);
+    --candle-flame: #e6a157;
+    --candle-flame-soft: rgba(230, 161, 87, 0.45);
+    --candle-flame-glow: rgba(230, 161, 87, 0.12);
+    --candle-ember: #c25a2a;
+    --candle-wax: #f5d19b;
+    --candle-rule: rgba(232, 226, 217, 0.08);
+    --candle-x: 50%;
+    /* Glow center on bottom edge: half the disc sits below the fold, lighting the bottom nav */
+    --candle-y: 100%;
+    --candle-radius: 60vmin;
+
+    /** Matches `.facsimile-scroll` gutter; used by fixed UI (e.g. character corner controls). */
+    --facsimile-scrollbar-width: 3px;
+
+    /* Legacy names used by .game-login and older screens */
+    --void: var(--candle-void);
+    --surface: rgba(26, 22, 20, 0.55);
+    --surface-dim: #141110;
+    --ink: var(--candle-ink);
+    --ink-dim: rgba(232, 226, 217, 0.55);
+    --ink-ghost: rgba(232, 226, 217, 0.18);
+    --ember: var(--candle-flame);
+    --ember-dim: rgba(194, 90, 42, 0.65);
+    --crimson: rgba(139, 45, 45, 0.85);
+    --mist: rgba(120, 112, 104, 0.55);
+
+    /* Facsimile tokens = candle aliases (keeps existing JSX var() references) */
+    --facsimile-bg-start: var(--candle-void);
+    --facsimile-bg-end: var(--candle-hearth);
+    --facsimile-panel: rgba(15, 12, 10, 0.55);
+    --facsimile-panel-soft: rgba(10, 8, 7, 0.35);
+    --facsimile-panel-border: var(--candle-rule);
+    --facsimile-ink: var(--candle-ink);
+    --facsimile-ink-muted: var(--candle-ink-soft);
+    --facsimile-accent: var(--candle-flame-soft);
+    --facsimile-accent-soft: var(--candle-flame-glow);
+    --facsimile-narrator-ink: rgba(232, 226, 217, 0.88);
+    --facsimile-player-ink: var(--candle-wax);
+    --facsimile-player-label: rgba(245, 209, 155, 0.65);
+  }
+
+  /* When the .dark class is present, these variables replace :root values. */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --facsimile-bg-start: var(--candle-void);
+    --facsimile-bg-end: var(--candle-hearth);
+    --facsimile-panel: rgba(15, 12, 10, 0.58);
+    --facsimile-panel-soft: rgba(10, 8, 7, 0.38);
+    --facsimile-panel-border: var(--candle-rule);
+    --facsimile-ink: var(--candle-ink);
+    --facsimile-ink-muted: var(--candle-ink-soft);
+    --facsimile-accent: var(--candle-flame-soft);
+    --facsimile-accent-soft: var(--candle-flame-glow);
+    --facsimile-narrator-ink: rgba(232, 226, 217, 0.9);
+    --facsimile-player-ink: var(--candle-wax);
+    --facsimile-player-label: rgba(245, 209, 155, 0.68);
+  }
+}
+
+@layer base {
+  /* Apply the shared border color token to all elements. */
+  * {
+    @apply border-border;
+  }
+
+  /* 150% of browser default (typically 16px → 24px): scales rem-based type ~50% larger site-wide. */
+  html {
+    font-size: 150%;
+    min-height: 100dvh;
+    background-color: var(--candle-void);
+  }
+
+  /* Body: candlelit journal defaults (shadcn tokens still drive primitives) */
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+    font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  /* --- Candlelit shell (full viewport, vignette, slow glow flicker) --- */
+  .candlelit-shell {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: hidden;
+    background:
+      radial-gradient(
+        circle var(--candle-radius) at var(--candle-x) var(--candle-y),
+        var(--candle-flame-glow),
+        transparent 55%
+      ),
+      linear-gradient(165deg, var(--candle-void), var(--candle-hearth));
+  }
+
+  .candlelit-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 100%, transparent 28%, rgba(0, 0, 0, 0.58) 100%);
+  }
+
+  .candle-flicker-ambient {
+    z-index: 0;
+    background: radial-gradient(
+      circle 42vmin at var(--candle-x) var(--candle-y),
+      rgba(230, 161, 87, 0.09),
+      transparent 62%
+    );
+    animation: flickerOpacity 6.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .candle-flicker-ambient {
+      animation: none;
+    }
+  }
+
+  /* --- Navigation strip (mobile-first, safe-area) --- */
+  .candlelit-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.2rem 0 calc(env(safe-area-inset-bottom, 0px) + 0.28rem);
+    background: linear-gradient(180deg, transparent, rgba(15, 12, 10, 0.92));
+    backdrop-filter: blur(6px);
+  }
+
+  .candlelit-nav-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.13rem;
+    border-radius: 0.6rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--candle-ink-faint);
+    transition: color 320ms ease, border-color 320ms ease, background-color 320ms ease;
+  }
+
+  .candlelit-nav-btn:hover,
+  .candlelit-nav-btn:focus-visible {
+    color: var(--candle-ink-soft);
+    outline: none;
+  }
+
+  .candlelit-nav-btn.is-active {
+    color: var(--candle-ink);
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(230, 161, 87, 0.22);
+  }
+
+  .candlelit-nav-btn.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: 0.2rem;
+    left: 50%;
+    width: 42%;
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--candle-flame-soft), transparent);
+    opacity: 0.85;
+  }
+
+  .candlelit-nav-btn.is-primary {
+    color: var(--candle-wax);
+  }
+
+  /* --- Location labels (muted, not neon) --- */
+  .location-indicator-forest {
+    color: rgba(120, 148, 118, 0.85);
+  }
+
+  .location-indicator-silver-lake {
+    color: rgba(168, 176, 186, 0.72);
+  }
+
+  .location-indicator-village {
+    color: rgba(182, 168, 202, 0.82);
+  }
+
+  .location-indicator-merchant {
+    color: rgba(200, 165, 120, 0.78);
+  }
+
+  .candle-ink-muted {
+    color: var(--candle-ink-soft);
+  }
+
+  .candle-rule {
+    border: 0;
+    border-top: 1px solid var(--candle-rule);
+    margin: 1.25rem 0;
+  }
+
+  /* --- Weighty choices (not buttons) --- */
+  .choice-line {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--candle-ink-soft);
+    padding: 0.65rem 0;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: color 420ms ease, border-color 420ms ease, opacity 900ms ease, filter 900ms ease;
+  }
+
+  .choice-line:hover,
+  .choice-line:focus-visible {
+    color: var(--candle-ink);
+    border-bottom-color: rgba(230, 161, 87, 0.35);
+    outline: none;
+  }
+
+  /**
+   * Play tab quest choices: same shell + type as post-choice player line (DialogueVoiceBlock);
+   * only reset button chrome so layout matches `<p>` for a smooth pick animation.
+   */
+  .choice-line.play-quest-choice {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-bottom: none;
+    background: transparent;
+    cursor: pointer;
+    transition: color 220ms ease, opacity 900ms ease, filter 900ms ease, transform 220ms ease, text-shadow 220ms ease;
+  }
+
+  .choice-line.play-quest-choice:hover,
+  .choice-line.play-quest-choice:focus-visible {
+    color: color-mix(in srgb, var(--candle-flame-soft) 88%, var(--candle-wax));
+    text-shadow: 0 0 8px color-mix(in srgb, var(--candle-flame-soft) 36%, transparent);
+    transform: translateX(-2px);
+    border-bottom: none;
+    border-bottom-color: transparent;
+    outline: none;
+  }
+
+  .choice-line--dissolve {
+    opacity: 0.12;
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  .choice-fade-out {
+    opacity: 0.08;
+    filter: blur(4px);
+    pointer-events: none;
+    transition: opacity 320ms ease, filter 320ms ease;
+  }
+
+  .choice-selected-flash {
+    animation: choiceSelectedFlash 320ms ease forwards;
+    pointer-events: none;
+  }
+
+  .quest-step-enter {
+    animation: questStepEnter 320ms ease;
+  }
+
+  .quest-body-transition {
+    animation: questStepEnter 320ms ease;
+  }
+
+  .quest-body-layer {
+    position: relative;
+  }
+
+  .quest-body-depart {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: questBodyDepart 320ms ease forwards;
+  }
+
+  .quest-body-arrive {
+    animation: questBodyArrive 320ms ease both;
+  }
+
+  @keyframes choiceSelectedFlash {
+    0% {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+    35% {
+      opacity: 1;
+      filter: brightness(1.2);
+      transform: translateX(-2px);
+    }
+    100% {
+      opacity: 0.25;
+      filter: brightness(0.9);
+      transform: translateX(-1px);
+    }
+  }
+
+  @keyframes questStepEnter {
+    0% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes questBodyDepart {
+    0% {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      filter: blur(3px);
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes questBodyArrive {
+    0% {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(2px);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .choice-fade-out {
+      transition-duration: 0.01ms;
+    }
+    .choice-selected-flash {
+      animation-duration: 0.01ms;
+    }
+    .quest-step-enter {
+      animation-duration: 0.01ms;
+    }
+    .quest-body-transition {
+      animation-duration: 0.01ms;
+    }
+    .quest-body-depart,
+    .quest-body-arrive {
+      animation-duration: 0.01ms;
+    }
+  }
+
+  .whisper-tooltip-surface {
+    border: 1px solid var(--candle-rule) !important;
+    background: var(--candle-hearth) !important;
+    color: var(--candle-ink-soft) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* --- Echo log (quiet corner; optional use) --- */
+  .echo-log {
+    border: 1px solid var(--candle-rule);
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 0.85rem;
+    padding: 0.65rem 0.75rem;
+    backdrop-filter: blur(6px);
+    font-size: 0.875rem;
+    color: var(--candle-ink-faint);
+  }
+
+  /* --- Breathing flame marker --- */
+  .breathing-flame {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, var(--candle-wax), var(--candle-flame) 55%, var(--candle-ember) 100%);
+    box-shadow: 0 0 18px rgba(230, 161, 87, 0.35);
+    animation: breath 4s ease-in-out infinite;
+  }
+
+  .facsimile-panel {
+    position: relative;
+    border-radius: 1.1rem;
+    border: 1px solid var(--candle-rule);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 1.35rem 1.25rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .facsimile-kicker {
+    font-size: 0.82rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--facsimile-ink-muted);
+  }
+
+  .facsimile-choice {
+    border: none;
+    background: transparent;
+    transition: color 420ms ease, border-color 420ms ease;
+  }
+
+  .facsimile-choice:hover,
+  .facsimile-choice:focus-visible {
+    outline: none;
+  }
+
+  .dialogue-line-reveal {
+    animation: dialogueLineReveal 520ms ease-out both;
+  }
+
+  .quest-transcript-burn-in {
+    animation: questTranscriptBurnIn 320ms cubic-bezier(0.2, 0.9, 0.35, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialogue-line-reveal {
+      animation: dialogueLineRevealReduced 180ms ease-out both;
+    }
+    .quest-transcript-burn-in {
+      animation: questTranscriptBurnInReduced 220ms ease-out both;
+    }
+  }
+
+  .facsimile-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    /* Avoid browser scroll anchoring fighting programmatic snap-to-latest on refresh. */
+    overflow-anchor: none;
+  }
+
+  .facsimile-scroll:hover {
+    scrollbar-color: rgba(161, 161, 170, 0.38) transparent;
+  }
+
+  .facsimile-scroll::-webkit-scrollbar {
+    width: var(--facsimile-scrollbar-width);
+  }
+
+  .facsimile-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .facsimile-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+  }
+
+  .facsimile-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(161, 161, 170, 0.38);
+  }
+
+  .facsimile-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(161, 161, 170, 0.48);
+  }
+
+  /** Play dialogue: inset content on the left by the same width as the scrollbar gutter. */
+  .facsimile-scroll-dialogue-inner {
+    padding-left: var(--facsimile-scrollbar-width);
+  }
+
+  /* Utility classes below are optional helpers you add in JSX className.
+     Most of these are animation/effect classes for the RPG mood. */
+
+  /* Slow breathing opacity effect (good for ambient UI elements) */
+  .breathe {
+    animation: breath 4s ease-in-out infinite;
+  }
+
+  /* Entry animation: fade + rise into place */
+  .emerge {
+    animation: emerge 800ms ease-out both;
+  }
+
+  /* Stagger helpers to delay .emerge on sequential elements */
+  .emerge-delay-1 { animation-delay: 200ms; }
+  .emerge-delay-2 { animation-delay: 400ms; }
+  .emerge-delay-3 { animation-delay: 600ms; }
+  .emerge-delay-4 { animation-delay: 800ms; }
+  .emerge-delay-5 { animation-delay: 1000ms; }
+
+  /* "Typing/reveal" style line animation using width clipping */
+  .ink-spread {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: inkSpread 2s ease-out both;
+  }
+
+  /* Warm glowing pulse effect for highlighted containers */
+  .smolder {
+    animation: smolder 5s ease-in-out infinite;
+  }
+
+  /* Base state for interactive choice cards/buttons */
+  .choice-smudge {
+    opacity: 1;
+    transition: box-shadow 350ms ease, transform 200ms ease;
+  }
+
+  /* Hover/focus glow for keyboard and mouse accessibility feedback */
+  .choice-smudge:hover,
+  .choice-smudge:focus-visible {
+    box-shadow: 0 0 12px rgba(201, 165, 90, 0.15);
+  }
+
+  /* Used for a "discarded" option: mostly hidden and non-interactive */
+  .choice-faded {
+    opacity: 0.05;
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+    animation: dissolve 1.5s ease-in forwards;
+  }
+
+  /* Reveal animation for story/chapter text lines */
+  .chapter-line {
+    animation: chapterReveal 900ms ease-out both;
+  }
+
+  /* Slight irregular opacity shifts to mimic candle/fire flicker */
+  .flicker {
+    animation: flicker 3s ease-in-out infinite;
+  }
+
+  /* Horizontal moving fog gradient background */
+  .fog-drift {
+    background: linear-gradient(90deg, transparent, rgba(14, 14, 19, 0.8), transparent);
+    background-size: 200% 100%;
+    animation: fogDrift 12s linear infinite;
+  }
+
+  /* Highlighted-to-normal name transition */
+  .name-shimmer {
+    animation: nameShimmer 2s ease-out forwards;
+  }
+
+  /* Softer, subtler flicker variant */
+  .candle-flicker-soft {
+    animation: candleFlickerSoft 4.2s ease-in-out infinite;
+  }
+
+  /* Base style for floating smoke particles */
+  .smoke-wisp {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(10px);
+    background: radial-gradient(circle at center, rgba(122, 117, 106, 0.22) 0%, rgba(122, 117, 106, 0.08) 45%, transparent 75%);
+    animation: smokeWisp 6.5s ease-in-out infinite;
+  }
+
+  /* Three positioned smoke variants with staggered timing */
+  .smoke-wisp-1 { width: 110px; height: 58px; left: -18px; top: 18px; animation-delay: 0ms; }
+  .smoke-wisp-2 { width: 124px; height: 62px; right: -16px; top: 96px; animation-delay: 1200ms; }
+  .smoke-wisp-3 { width: 96px; height: 52px; left: 26%; bottom: 8px; animation-delay: 2400ms; }
+
+  /* Targeted styling override for login buttons inside .game-login.
+     !important is used here to win against stronger library styles. */
+  .game-login .flex > button {
+    background: rgba(26, 22, 20, 0.55) !important;
+    color: var(--candle-ink) !important;
+    border: 1px solid var(--candle-rule) !important;
+    border-radius: 0.65rem !important;
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.05em !important;
+    transition: border-color 320ms ease, color 320ms ease, box-shadow 320ms ease !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .game-login .flex > button:hover {
+    border-color: rgba(230, 161, 87, 0.35) !important;
+    color: var(--candle-wax) !important;
+  }
+
+  .game-login .flex > button:focus-visible {
+    outline: 1px solid rgba(230, 161, 87, 0.45) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Adds extra bottom padding on devices with a safe-area inset (mobile) */
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+}
+
+/* Keyframes are animation "timelines" referenced by utility classes above. */
+@keyframes breath {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes emerge {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/** Play tab shell: quick fade only (no translate) so dialogue bottom-snap stays stable. */
+@keyframes playSurfaceFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.play-surface-fade-in {
+  animation: playSurfaceFadeIn 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-surface-fade-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes inkSpread {
+  from { max-width: 0; opacity: 0; }
+  to { max-width: 100%; opacity: 1; }
+}
+
+@keyframes smolder {
+  0%, 100% { box-shadow: 0 0 8px rgba(201, 165, 90, 0.15); }
+  50% { box-shadow: 0 0 20px rgba(201, 165, 90, 0.3); }
+}
+
+@keyframes dissolve {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(4px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.8; }
+  10% { opacity: 0.4; }
+  20% { opacity: 0.9; }
+  40% { opacity: 0.6; }
+  60% { opacity: 0.85; }
+  80% { opacity: 0.5; }
+}
+
+@keyframes pulseRing {
+  from {
+    transform: scale(0.8);
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(201, 165, 90, 0.5);
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+    box-shadow: 0 0 0 40px rgba(201, 165, 90, 0);
+  }
+}
+
+@keyframes fogDrift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes nameShimmer {
+  0% { color: var(--ember); text-shadow: 0 0 8px rgba(201, 165, 90, 0.4); }
+  100% { color: var(--ink); text-shadow: none; }
+}
+
+@keyframes candleFlickerSoft {
+  0%, 100% { opacity: 1; }
+  12% { opacity: 0.92; }
+  26% { opacity: 0.97; }
+  43% { opacity: 0.88; }
+  67% { opacity: 0.95; }
+  84% { opacity: 0.9; }
+}
+
+@keyframes smokeWisp {
+  0% { opacity: 0; transform: translate(-8px, 8px) scale(0.92); }
+  20% { opacity: 0.42; }
+  55% { opacity: 0.2; transform: translate(8px, -10px) scale(1.05); }
+  100% { opacity: 0; transform: translate(16px, -20px) scale(1.12); }
+}
+
+@keyframes chapterReveal {
+  from { opacity: 0; transform: translateY(12px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes dialogueLineReveal {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    text-shadow: 0 0 14px rgba(230, 161, 87, 0.45);
+    transform: scale(0.99);
+  }
+  45% {
+    opacity: 0.88;
+    filter: blur(1px);
+    text-shadow: 0 0 10px rgba(230, 161, 87, 0.22);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    text-shadow: none;
+    transform: scale(1);
+  }
+}
+
+@keyframes flickerOpacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.94;
+  }
+  48% {
+    opacity: 0.97;
+  }
+  71% {
+    opacity: 0.91;
+  }
+}
+
+@keyframes dialogueLineRevealReduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes questTranscriptBurnIn {
+  0% {
+    opacity: 0;
+    filter: blur(5px) brightness(1.4);
+    text-shadow: 0 0 22px rgba(230, 161, 87, 0.7), 0 0 38px rgba(194, 90, 42, 0.45), 0 0 4px rgba(245, 209, 155, 0.9);
+    transform: translateY(4px) scale(0.992);
+  }
+  40% {
+    opacity: 0.82;
+    filter: blur(1.5px) brightness(1.12);
+    text-shadow: 0 0 14px rgba(230, 161, 87, 0.45), 0 0 2px rgba(245, 209, 155, 0.65);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+    text-shadow: none;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes questTranscriptBurnInReduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slow shimmer sweep used by the play-tab status bar health fill. */
+@keyframes hp-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.hp-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  animation: hp-shimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-shimmer {
+    animation: none;
+    background: transparent;
+  }
+}

@@ -1,0 +1,190 @@
+/** Set by Vite from `package.json` `version` — canonical in-app display version (see `vite.config.ts`). */
+declare const __APP_VERSION__: string;
+
+/** Same as `UI_VERSION_LABEL` without prefix/suffix — use when storing semver in save data. */
+export const APP_VERSION = __APP_VERSION__;
+
+export const SILVER_LAKE_FLAG = 'silver-lake-unlocked';
+export const AIRSHIP_FLAG = 'airship-discovered';
+export const WOLF_ATTACK_DAILY_FLAG = 'wolf-attack-daily-active';
+export const WOLF_ATTACK_DAILY_CHANCE = 0.1;
+export const DAILY_ITEM_QUEST_CHANCE = 0.025;
+export const EARRING_DAILY_FLAG = 'earring-daily-active';
+export const BRACELET_DAILY_FLAG = 'bracelet-daily-active';
+export const SHOE_DAILY_FLAG = 'shoe-daily-active';
+export const HAT_DAILY_FLAG = 'hat-daily-active';
+export const FEVER_DREAM_PENDING_FLAG = 'fever-dream-pending';
+export const FEVER_DREAM_UNLOCKED_FLAG = 'fever-dream-unlocked';
+export const SWEET_DREAM_PENDING_FLAG = 'sweet-dream-pending';
+export const SWEET_DREAM_UNLOCKED_FLAG = 'sweet-dream-unlocked';
+export const DILEMMA_DAILY_CHANCE = 0.05;
+export const TROLLEY_DAILY_FLAG = 'trolley-daily-active';
+export const HEINZ_DAILY_FLAG = 'heinz-daily-active';
+export const PRISONER_DAILY_FLAG = 'prisoner-daily-active';
+export const LIFEBOAT_DAILY_FLAG = 'lifeboat-daily-active';
+export const SOPHIE_DAILY_FLAG = 'sophie-daily-active';
+
+/** Pending flags promoted to unlocked on the next daily reset (one-day delay). */
+export const DELAYED_QUEST_UNLOCKS: ReadonlyArray<{ pending: string; unlocked: string }> = [
+  { pending: FEVER_DREAM_PENDING_FLAG, unlocked: FEVER_DREAM_UNLOCKED_FLAG },
+  { pending: SWEET_DREAM_PENDING_FLAG, unlocked: SWEET_DREAM_UNLOCKED_FLAG },
+];
+export const QUEST_ORIGIN_ID = 'quest-001-origin';
+/** Mainline forest / first night (`flavor-five` → endings); grants `quest001-complete` when done. */
+export const QUEST_FIRST_NIGHT_ID = 'quest-002-first-night';
+/** Story beat: after 2b, unlocks merchant travel (`quest-003-b-meet-merchant`). */
+export const QUEST_003B_MEET_MERCHANT_ID = 'quest-003-b-meet-merchant';
+/** Quest 4b — Carl at the door (NPC dialog template). */
+export const QUEST_004_B_THE_DOOR_ID = 'quest-004-b-the-door';
+export const QUEST_004_B_CARL_HUB_STEP_ID = 'carl-hub';
+/** Set when the player submits their name on origin (distinct from `quest001-complete`). */
+export const QUEST001_NAMED_FLAG = 'quest001-named';
+/** Matches quest choice / transcript CSS in `index.css` (`.choice-fade-out`, `.quest-body-*`, `.quest-transcript-burn-in`). */
+export const QUEST_TRANSITION_MS = 320;
+export const QUEST_STATE_STORAGE_KEY = 'nsg:facsimile-quest-state';
+/** @deprecated legacy numeric ms; prefer CHARACTER_CREATION_DATE_STORAGE_KEY */
+export const CHARACTER_START_TS_STORAGE_KEY = 'nsg:character-start-timestamp';
+/** Eastern `yyyy-MM-dd` when the player named their character (game pacing + future verification). */
+export const CHARACTER_CREATION_DATE_STORAGE_KEY = 'nsg:character-creation-date-eastern';
+
+/** Per-pubkey creation date (preferred when logged in — avoids cross-account bleed from a global key). */
+export function characterCreationDateStorageKeyForPubkey(pubkey: string): string {
+  return `${CHARACTER_CREATION_DATE_STORAGE_KEY}:${pubkey}`;
+}
+/** After "Reset story", ignore relay kind 10031 until a new creation date exists in quest state. */
+export const CHARACTER_CREATION_RESET_PENDING_STORAGE_KEY = 'nsg:character-creation-reset-pending';
+export const DEV_DAY_OFFSET_STORAGE_KEY = 'nsg:dev-day-offset-ms';
+/** Dev-only: use 5-minute game days (must also be Vite dev). */
+export const DEV_FIVE_MINUTE_DAYS_STORAGE_KEY = 'nsg:dev-five-minute-days';
+/** When enabled in the game menu, advances in-game time by one day every 2s (dev only). */
+export const DEV_RAPID_DAY_SIM_STORAGE_KEY = 'nsg:dev-rapid-day-simulation';
+/** When enabled in the game menu, shows quest modifier breakdown on the Character tab. */
+export const DEV_SHOW_MODIFIER_DETAILS_STORAGE_KEY = 'nsg:dev-show-modifier-details';
+/** When enabled, Quests tab lists every quest for testing (dev only). */
+export const DEV_UNLOCK_ALL_QUESTS_STORAGE_KEY = 'nsg:dev-unlock-all-quests';
+/** When enabled, Play quest interactions use the legacy modal popup instead of inline expansion. */
+export const DEV_USE_QUEST_POPUP_STORAGE_KEY = 'nsg:dev-use-quest-popup';
+/** Set once the player opens quest 1 at least once this run/save. */
+export const ORIGIN_QUEST_OPENED_FLAG = 'quest001-opened';
+export const DEV_RAPID_DAY_SIM_INTERVAL_MS = 2000;
+export const DAY_IN_MS = 24 * 60 * 60 * 1000;
+export const DAILY_XP = 1440;
+export const NPC_AVATAR_URL = 'https://api.dicebear.com/8.x/adventurer/svg?seed=Elira';
+export const CLASS_UNLOCK_POINTS = 5;
+
+/** Canonical class archetype slugs (`class:<slug>`); single-class lock picks one at ≥ CLASS_UNLOCK_POINTS. */
+export const CLASS_ARCHETYPE_SLUGS = ['warrior', 'rogue', 'mage', 'healer', 'ranger'] as const;
+export const CHARACTER_START_KIND = 10031;
+export const CHARACTER_START_D_TAG = 'character-start';
+export const FOLLOW_LIST_KIND = 3;
+export const GOLD_MODIFIER_KEYS = ['Gold', 'gold', 'Coins', 'coins'] as const;
+export const COPPER_PER_SILVER = 12;
+export const SILVER_PER_GOLD = 20;
+export const COPPER_PER_GOLD = COPPER_PER_SILVER * SILVER_PER_GOLD;
+
+export const CURRENCY_COPPER_KEY = 'currency:copper';
+
+/** Lowercase coin authoring key -> value in coppers. Folded into CURRENCY_COPPER_KEY at canonicalize time. */
+export const COIN_AUTHORING_KEY_VALUE: Record<string, number> = {
+  copper: 1,
+  silver: COPPER_PER_SILVER,
+  gold: COPPER_PER_GOLD,
+  coins: 1,
+};
+/** Legacy keys + canonical class keys for archetype paths (hidden from granular modifier gain lines). */
+export const HIDDEN_CLASS_MODIFIER_KEYS = [
+  'WarriorClass',
+  'MageClass',
+  'RogueClass',
+  'HealerClass',
+  'RangerClass',
+  'class:warrior',
+  'class:mage',
+  'class:rogue',
+  'class:healer',
+  'class:ranger',
+] as const;
+export const PRIMARY_STAT_MODIFIER_LABEL: Record<string, string> = {
+  Strength: 'strength',
+  Dexterity: 'dexterity',
+  Constitution: 'constitution',
+  Intelligence: 'intelligence',
+  Wisdom: 'wisdom',
+  Charisma: 'charisma',
+};
+
+/** Modifier skill keys `skill:<category>:<slug>` — display names for character sheet sections. */
+export const SKILL_MODIFIER_CATEGORY_LABEL: Record<string, string> = {
+  general: 'General',
+  combat: 'Combat',
+  weapon: 'Weapon',
+  magic: 'Magic',
+  crafting: 'Crafting',
+};
+
+/** Sort order for skill category sections (unknown categories sort after these). */
+export const SKILL_MODIFIER_CATEGORY_ORDER: string[] = [
+  'combat',
+  'weapon',
+  'magic',
+  'crafting',
+  'general',
+];
+export const PLAY_DIALOGUE_RECENT_MAX = 120;
+/** Play tab: cap journal recap entries merged into the feed (Chronicle ignores journal). */
+export const PLAY_JOURNAL_RECENT_MAX = 80;
+export const PLAY_WORLD_RECENT_MAX = 40;
+export const DIALOGUE_SCROLL_PIN_EPS = 80;
+/** Shown in the game header; always reflects `package.json` `version` (no second source of truth). */
+export const UI_VERSION_LABEL = `v${__APP_VERSION__}${import.meta.env.DEV ? '-dev' : ''}`;
+
+/** Persisted `QuestState.currentLocation` must be one of these; others normalize to Forest on load. */
+export const VALID_SAVE_LOCATIONS = new Set<string>([
+  'Forest',
+  'Merchant',
+  'Silver Lake',
+  'Airship',
+  'Town',
+  'Village',
+]);
+
+/** Header/role display only — persisted `currentLocation` stays title-case. */
+export const LOCATION_LABEL_DISPLAY: Readonly<Record<string, string>> = {
+  Village: 'VILLAGE',
+};
+
+export const QUEST_018_SILVER_LAKE_REFLECTION_ID = 'quest-018-silver-lake-reflection';
+export const QUEST_VILLAGE_ARRIVAL_ID = 'quest-036-the-village';
+/** Set when the player finishes the village arrival quest; enables endgame hub UI. */
+export const VILLAGE_PHASE_FLAG = 'village-phase';
+
+export const locationActions: Record<string, string[]> = {
+  Town: ['Visit the tavern', 'Visit the market'],
+  Forest: ['Interact with the old well', 'Visit the abandoned cabin'],
+  'Silver Lake': ['Still waters', 'Light in the water'],
+  Merchant: [],
+  Airship: [],
+  /** Placeholders for future building scenes / mechanics. */
+  Village: ['North hall', 'Market square', 'Forge lane'],
+};
+
+/** Play-tab location button label → quest id (Silver Lake repeatable scenes). */
+export const SILVER_LAKE_SCENE_ACTION_QUEST: Record<string, string> = {
+  'Still waters': 'quest-003-silver-lake',
+  'Light in the water': 'quest-018-silver-lake-reflection',
+};
+export const HIDDEN_LOCATION_ACTIONS = new Set([
+  'Interact with the old well',
+  'Visit the abandoned cabin',
+]);
+
+export const characterStats = [
+  ['Strength', '1'],
+  ['Dexterity', '1'],
+  ['Constitution', '1'],
+  ['Intelligence', '1'],
+  ['Wisdom', '1'],
+  ['Charisma', '1'],
+];
+
+export type MobileTab = 'character' | 'chronicle' | 'play' | 'social';
