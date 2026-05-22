@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { formatInTimeZone } from 'date-fns-tz';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
@@ -112,21 +112,22 @@ import { publicAsset } from '@/lib/publicAsset';
 import { needsMandatoryCharacterReset } from './characterSaveVersion';
 import { EarlyDevCharacterResetGate } from './EarlyDevCharacterResetGate';
 import { GamePortraitViewport } from './GamePortraitViewport';
-import { MerchantPanel } from './merchant/MerchantPanel';
 import { MERCHANT_TRADE_GOODS } from './merchant/merchantEconomy';
-import { CarlDoorNpcPanel } from './quests/CarlDoorNpcPanel';
-import { ArenaPanel } from './arena/ArenaPanel';
 import { useArenaTournament } from './arena/useArenaTournament';
 import { useArenaSyncPersonalRecord } from './arena/useArenaSyncPersonalRecord';
-import { GuildAlleyPanel } from './guild/GuildAlleyPanel';
 import { useGuildAlley } from './guild/useGuildAlley';
-import { TavernPanel } from './tavern/TavernPanel';
 import { useTavern } from './tavern/useTavern';
-import { MarketPanel } from './market/MarketPanel';
 import { useMarket } from './market/useMarket';
-import { MayorsHutPanel } from './mayorsHut/MayorsHutPanel';
 import { useMayorsHut } from './mayorsHut/useMayorsHut';
-import { CraftersCornerPanel } from './crafter/CraftersCornerPanel';
+
+const MerchantPanel = React.lazy(() => import('./merchant/MerchantPanel').then(module => ({ default: module.MerchantPanel })));
+const CarlDoorNpcPanel = React.lazy(() => import('./quests/CarlDoorNpcPanel').then(module => ({ default: module.CarlDoorNpcPanel })));
+const ArenaPanel = React.lazy(() => import('./arena/ArenaPanel').then(module => ({ default: module.ArenaPanel })));
+const GuildAlleyPanel = React.lazy(() => import('./guild/GuildAlleyPanel').then(module => ({ default: module.GuildAlleyPanel })));
+const TavernPanel = React.lazy(() => import('./tavern/TavernPanel').then(module => ({ default: module.TavernPanel })));
+const MarketPanel = React.lazy(() => import('./market/MarketPanel').then(module => ({ default: module.MarketPanel })));
+const CraftersCornerPanel = React.lazy(() => import('./crafter/CraftersCornerPanel').then(module => ({ default: module.CraftersCornerPanel })));
+const MayorsHutPanel = React.lazy(() => import('./mayorsHut/MayorsHutPanel').then(module => ({ default: module.MayorsHutPanel })));
 import { applyWolfHideDailyGrants } from './tavern/wolfHidesDaily';
 import { getDeterministicDailyRoll } from '@/lib/deterministicDailyRoll';
 
@@ -222,9 +223,27 @@ export function RPGInterface() {
   const [nameInputError, setNameInputError] = useState<string | null>(null);
   const [questPopupQuestId, setQuestPopupQuestId] = useState<string | null>(null);
   const [dismissedNewQuestIds, setDismissedNewQuestIds] = useState<string[]>([]);
-  const [showModifierDetails, setShowModifierDetails] = useState(false);
-  const [devUnlockAllQuests, setDevUnlockAllQuests] = useState(false);
-  const [useQuestPopupFallback, setUseQuestPopupFallback] = useState(false);
+  const [showModifierDetails, setShowModifierDetails] = useState(() => {
+    try {
+      return localStorage.getItem(DEV_SHOW_MODIFIER_DETAILS_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [devUnlockAllQuests, setDevUnlockAllQuests] = useState(() => {
+    try {
+      return localStorage.getItem(DEV_UNLOCK_ALL_QUESTS_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [useQuestPopupFallback, _setUseQuestPopupFallback] = useState(() => {
+    try {
+      return localStorage.getItem(DEV_USE_QUEST_POPUP_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [arenaOpen, setArenaOpen] = useState(false);
   const [guildAlleyOpen, setGuildAlleyOpen] = useState(false);
   const [tavernOpen, setTavernOpen] = useState(false);
@@ -248,30 +267,27 @@ export function RPGInterface() {
   });
 
   useEffect(() => {
-    const raw = localStorage.getItem(DEV_SHOW_MODIFIER_DETAILS_STORAGE_KEY);
-    if (raw === '1') setShowModifierDetails(true);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(DEV_SHOW_MODIFIER_DETAILS_STORAGE_KEY, showModifierDetails ? '1' : '0');
+    try {
+      localStorage.setItem(DEV_SHOW_MODIFIER_DETAILS_STORAGE_KEY, showModifierDetails ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
   }, [showModifierDetails]);
 
   useEffect(() => {
-    const raw = localStorage.getItem(DEV_UNLOCK_ALL_QUESTS_STORAGE_KEY);
-    if (raw === '1') setDevUnlockAllQuests(true);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(DEV_UNLOCK_ALL_QUESTS_STORAGE_KEY, devUnlockAllQuests ? '1' : '0');
+    try {
+      localStorage.setItem(DEV_UNLOCK_ALL_QUESTS_STORAGE_KEY, devUnlockAllQuests ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
   }, [devUnlockAllQuests]);
 
   useEffect(() => {
-    const raw = localStorage.getItem(DEV_USE_QUEST_POPUP_STORAGE_KEY);
-    if (raw === '1') setUseQuestPopupFallback(true);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(DEV_USE_QUEST_POPUP_STORAGE_KEY, useQuestPopupFallback ? '1' : '0');
+    try {
+      localStorage.setItem(DEV_USE_QUEST_POPUP_STORAGE_KEY, useQuestPopupFallback ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
   }, [useQuestPopupFallback]);
 
   useEffect(() => {
@@ -1407,7 +1423,7 @@ export function RPGInterface() {
     </main>
     </GamePortraitViewport>
     {canShowGame ? (
-      <>
+      <Suspense fallback={null}>
         <CarlDoorNpcPanel
           open={
             questPopupQuestId === QUEST_004_B_THE_DOOR_ID &&
@@ -1465,7 +1481,7 @@ export function RPGInterface() {
           myPubkey={user?.pubkey}
           mayorsHut={mayorsHut}
         />
-      </>
+      </Suspense>
     ) : null}
     </>
   );

@@ -996,9 +996,7 @@ const applyRaceLockEffects = (
   );
 
   return {
-    ...state,
-    assignedRaceSlug: race.slug,
-    modifiers: mergedModifiers,
+    ...withRaceModifiers,
     worldEventLog,
     dialogueLog: [...state.dialogueLog, ...raceDialogue],
   };
